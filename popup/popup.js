@@ -149,7 +149,7 @@ function setupListeners(el) {
     
     try {
       const ok = await saveConfig(el);
-      showStatus(el, ok ? '✅ Configuration sauvegardée!' : 'Erreur de sauvegarde', ok ? 'success' : 'error');
+      showStatus(el, ok ? 'Configuration sauvegardée!' : 'Erreur de sauvegarde', ok ? 'success' : 'error');
       // Refresh stats immediately after save
       setTimeout(() => updateStats(el), 500);
     } finally {
@@ -170,7 +170,7 @@ function setupListeners(el) {
       const response = await browser.runtime.sendMessage({ action: 'forceProcess' });
       
       if (response && response.success) {
-        showStatus(el, '✅ Traitement effectué!', 'success');
+        showStatus(el, 'Traitement effectué!', 'success');
         setTimeout(() => updateStats(el), 1000);
       } else {
         showStatus(el, 'Erreur: ' + (response?.error || 'inconnue'), 'error');
@@ -190,36 +190,36 @@ function setupListeners(el) {
     
     if (el.closeAfter.value !== 'custom') {
       await saveConfig(el);
-      showStatus(el, '✅ Délai mis à jour', 'success');
+      showStatus(el, 'Délai mis à jour', 'success');
     }
   });
   
   // Custom time inputs — auto-save on blur
   el.customHours.addEventListener('change', async () => {
     await saveConfig(el);
-    showStatus(el, '✅ Délai mis à jour', 'success');
+    showStatus(el, 'Délai mis à jour', 'success');
   });
   el.customMinutes.addEventListener('change', async () => {
     await saveConfig(el);
-    showStatus(el, '✅ Délai mis à jour', 'success');
+    showStatus(el, 'Délai mis à jour', 'success');
   });
   
   // Toggle switches — auto-save immediately
   el.enabled.addEventListener('change', async () => {
     updateControlsState(el);
     await saveConfig(el);
-    showStatus(el, el.enabled.checked ? '✅ Extension activée' : '⏸️ Extension désactivée', 'success');
+    showStatus(el, el.enabled.checked ? 'Extension activée' : 'Extension désactivée', 'success');
     setTimeout(() => updateStats(el), 500);
   });
   
   el.discardPinned.addEventListener('change', async () => {
     await saveConfig(el);
-    showStatus(el, '✅ Option mise à jour', 'success');
+    showStatus(el, 'Option mise à jour', 'success');
   });
   
   el.reviewBeforeClose.addEventListener('change', async () => {
     await saveConfig(el);
-    showStatus(el, '✅ Option mise à jour', 'success');
+    showStatus(el, 'Option mise à jour', 'success');
   });
 
   // Whitelist the active tab (domain or exact URL)
@@ -232,13 +232,13 @@ function setupListeners(el) {
     if (!lines.includes(entry)) lines.push(entry);
     el.excludedDomains.value = lines.join('\n');
     await saveConfig(el);
-    showStatus(el, `✅ ${entry} ajouté à la whitelist`, 'success');
+    showStatus(el, `${entry} ajouté à la whitelist`, 'success');
   };
   document.getElementById('add-domain').addEventListener('click', () => addCurrent(false));
   document.getElementById('add-url').addEventListener('click', () => addCurrent(true));
   el.excludedDomains.addEventListener('change', async () => {
     await saveConfig(el);
-    showStatus(el, '✅ Whitelist mise à jour', 'success');
+    showStatus(el, 'Whitelist mise à jour', 'success');
   });
   document.getElementById('open-archive').addEventListener('click', () => {
     browser.tabs.create({ url: browser.runtime.getURL('popup/archive.html') });
@@ -247,7 +247,7 @@ function setupListeners(el) {
 
   el.excludeAudible.addEventListener('change', async () => {
     await saveConfig(el);
-    showStatus(el, '✅ Option mise à jour', 'success');
+    showStatus(el, 'Option mise à jour', 'success');
   });
 }
 

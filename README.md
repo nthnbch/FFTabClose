@@ -74,6 +74,7 @@ Open the popup from the toolbar icon:
 - Persistent background script; permissions: `tabs`, `storage`, `alarms`.
 - No network requests, no telemetry, no access to page content.
 
+- **5.5**: New look based on the Dominium design system (black and white, golden-ratio spacing and type, UnifrakturCook title, Inter text, automatic dark mode). Fonts bundled locally (SIL OFL).
 ## Version history
 
 - **5.3**: Clock pause while browser is closed or asleep, delay counted from when a tab is left, folder tabs slept rather than closed, 5-closes-per-cycle cap, restorable archive, lighter event handling.
