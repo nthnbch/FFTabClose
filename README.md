@@ -84,3 +84,12 @@ Open the popup from the toolbar icon:
 ## License
 
 MIT
+
+## Build for addons.mozilla.org
+
+```sh
+./build-xpi.sh          # dist/FFTabClose-<version>.xpi, only the files the extension needs
+npx web-ext@latest lint --source-dir .
+```
+
+Icons come from the [Dominium design system](https://github.com/nthnbch/dominium_design-system) (`icons/make-icons.sh`: white UnifrakturCook C on black).
