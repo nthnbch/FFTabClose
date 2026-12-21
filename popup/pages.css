@@ -22,7 +22,7 @@ button:focus-visible { outline: 2px solid var(--d-fg); outline-offset: 2px; }
 button.primary { background: var(--d-primary-bg); border-color: var(--d-primary-bg); color: var(--d-primary-fg); }
 button.primary:hover { opacity: .85; }
 button.danger { color: var(--d-danger); border-color: var(--d-danger); }
-button.danger:hover { background: var(--d-danger); color: #fff; }
+button.danger:hover { background: var(--d-danger-fill); border-color: var(--d-danger-fill); color: var(--d-on-danger); }
 ul { list-style: none; }
 li.item { background: var(--d-card-bg); border: 1px solid var(--d-border); border-radius: var(--d-radius-lg); padding: var(--d-space-3) var(--d-space-4); margin-bottom: var(--d-space-3); }
 .title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -2,8 +2,8 @@
 
 | File | Use | License |
 |---|---|---|
-| `UnifrakturCook-Bold.ttf` | **Brand title only** (`--d-font-display`) | SIL OFL 1.1 |
-| `inter_variable.ttf` | All other text, weights 400-800 (`--d-font-sans`) | SIL OFL 1.1 |
+| `unifrakturcook-bold-latin.woff2 (Latin subset)` | **Brand title only** (`--d-font-display`) | SIL OFL 1.1 |
+| `inter-latin.woff2 (Latin subset)` | All other text, weights 400-800 (`--d-font-sans`) | SIL OFL 1.1 |
 
 ## Licenses
 
@@ -17,13 +17,13 @@ The OFL allows free use, embedding, redistribution and modification (including i
 ```css
 @font-face {
   font-family: 'Inter';
-  src: url('/fonts/inter_variable.ttf') format('truetype');
+  src: url('/fonts/inter-latin.woff2 (Latin subset)') format('truetype');
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: 'UnifrakturCook';
-  src: url('/fonts/UnifrakturCook-Bold.ttf') format('truetype');
+  src: url('/fonts/unifrakturcook-bold-latin.woff2 (Latin subset)') format('truetype');
   font-weight: 700;
   font-display: swap;
 }
@@ -33,7 +33,7 @@ body  { font-family: var(--d-font-sans); }
 
 ## Android (Compose)
 
-Copy to `res/font/` with lowercase names: `inter_variable.ttf`, `unifrakturcook_bold.ttf`.
+Copy to `res/font/` with lowercase names: `inter-latin.woff2 (Latin subset)`, `unifrakturcook_bold.ttf`.
 
 ```kotlin
 @OptIn(ExperimentalTextApi::class)
